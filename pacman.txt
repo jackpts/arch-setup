@@ -248,6 +248,7 @@ lazygit
 nodejs
 npm
 valentina-studio
+xh
 
 # Others
 asciiquarium
