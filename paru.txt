@@ -88,6 +88,7 @@ aider-install
 android-apktool
 android-sdk-build-tools-zipalign-provide
 battop
+debtap
 howdoi
 libinput
 openvpn-otp
@@ -131,5 +132,5 @@ volta
 warp-terminal-bin
 
 ### Others/Games
-dxvk-bin 
+dxvk-bin
 portproton

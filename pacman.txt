@@ -225,6 +225,7 @@ filezilla
 fzf
 kdenlive
 keepassxc
+localsend
 meld
 ncdu
 nwg-dock
