@@ -226,6 +226,7 @@ fzf
 kdenlive
 keepassxc
 localsend
+magic-wormhole
 meld
 ncdu
 nwg-dock
