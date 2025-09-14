@@ -19,6 +19,7 @@ sudo pacman -Scc
 sudo reflector --verbose --latest 20 --sort rate --protocol https --threads 4 --save /etc/pacman.d/mirrorlist
 
 # Sync system time
+sudo timedatectl set-local-rtc 0
 sudo systemctl start systemd-timesyncd
 sudo systemctl enable systemd-timesyncd
 
