@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Build optimization: use all CPU cores for makepkg + ccache for AUR rebuilds
+sudo pacman -S --needed --noconfirm ccache
+sudo sed -i "s|^#MAKEFLAGS=.*|MAKEFLAGS=\"-j$(nproc)\"|" /etc/makepkg.conf
+sudo sed -i 's/!ccache/ccache/' /etc/makepkg.conf
+grep -nE 'MAKEFLAGS|ccache' /etc/makepkg.conf
+
 # paru install
 cd $HOME/Downloads
 git clone --depth 1 https://aur.archlinux.org/paru.git
