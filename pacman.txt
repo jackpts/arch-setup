@@ -1,49 +1,53 @@
 ### Main
 archlinux-keyring
-# 7zip
+base-devel
 bat
 bat-extras
-# curl
-# dconf
+curl
 dconf-editor
 eza
 fd
-# gnome-shell
-# gnome-system-monitor
-# gnome-tweaks
-# gnupg
+git
+gsettings-desktop-schemas
 inxi
 jq
-# libreoffice-fresh
-obsidian
-p7zip
+libnotify
 pass
 plymouth
 python
 python-pip
+python-requests
+refind
+reflector
 rsync
 starship
-ufw
-xclip
+stow
 zoxide
+ufw
+unrar
+unzip
+wget
+xclip
 xdotool
 ydotool
+7zip
+# p7zip (legacy; use 7zip - matches fish ex()/backup helpers)
 
 ### VC
-nvidia
-# nvidia-dkms
+nvidia-open
 nvidia-container-toolkit
 nvidia-utils
 nvidia-settings
+# nvidia-dkms
 
 # Terminals & fetchers
-# alacritty
-# fastfetch
+alacritty
+fastfetch
 ghostty
 kitty
-neofetch
 onefetch
 tmux
+# neofetch (AUR -> paru.txt)
 
 # Disks
 parted
@@ -53,25 +57,28 @@ partitionmanager
 
 ### Shell
 fish
-# nushell
 zsh
-zsh-completions
+# nushell
+# zsh-completions
 
 # Download
-deluge-gtk
+aria2
+qbittorrent
 uget
-# wget
+transmission-gtk
+# deluge-gtk (not installed anymore)
+# wget (see Main)
 
 # Image viewers / Media
+chafa
 eog
 feh
-# gimp
-# gthumb
+gthumb
 imagemagick
 mpv
 nomacs
-qimgv
 simplescreenrecorder
+# gimp
 
 # Sound / Media
 audacity
@@ -80,15 +87,15 @@ pamixer
 pavucontrol
 pipewire
 wireplumber
-pipewire-audio
 pipewire-alsa
+pipewire-jack
 pipewire-pulse
 playerctl
 mpc
 mpd
 ncmpcpp
-# vlc
 yt-dlp
+# vlc
 
 # BT
 bluez
@@ -98,59 +105,69 @@ blueman
 # Fonts
 fontconfig
 noto-fonts
-otf-font-awesome
-ttf-droid
-ttf-fira-code
-ttf-fira-sans
-ttf-firacode-nerd
-ttf-font-awesome
-ttf-hack
+noto-fonts-cjk
+noto-fonts-emoji
+awesome-terminal-fonts
+terminus-font
+woff2-font-awesome
 ttf-hack-nerd
 ttf-iosevka-nerd
-ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
 ttf-nerd-fonts-symbols
+# ttf-cascadia-code-nerd (AUR -> paru.txt)
+# ttf-maple-beta (AUR -> paru.txt)
+# ttf-droid
+# ttf-fira-code
+# ttf-fira-sans
+# ttf-firacode-nerd
+# ttf-jetbrains-mono
+# otf-font-awesome
 
 # Editors
 geany
 geany-plugins
+neovim
+python-pynvim
 # micro
 # nano
-neovim
 # vim
 
-# Hyprland
-copyq
-cmatrix
-# fabric
-feh
-figlet
-grim
-gum
-hypridle
-hyprland
-hyprutils
-libnotify
-nwg-dock
-obs-studio
-power-profiles-daemon
-qt5-wayland
-qt6-wayland
-refind
-reflector
-rofi
+# Sway / Wayland (replaces the old Hyprland section)
+sway
+swayidle
+swaybg
 swayimg
 swaync
-swww
-waybar
 wl-clipboard
+wl-mirror
+cliphist
+slurp
+grim
+figlet
+gum
+copyq
+rofi
 wofi
+wlogout
+brightnessctl
 xdg-desktop-portal
-xdg-desktop-portal-hyprland
+# playerctl / pipewire-pulse (see Sound / Media above)
+xdg-desktop-portal-wlr
+polkit-gnome
+power-profiles-daemon
+python-pywal
+qt5-wayland
+qt6-wayland
+scrot
+wf-recorder
+obs-studio
+cmatrix
+# swaylock-effects (AUR -> paru.txt)
+# quickshell-git (AUR -> paru.txt); official "quickshell" is in extra
+# waybar / swww / nwg-dock / xdg-desktop-portal-hyprland (unused by Sway; bar is jackbar)
 
 # SDDM & plasma themes packages for it
 plasma-desktop
-plasma-framework5
 plasma-nm
 plasma-thunderbolt
 plasma-wayland-protocols
@@ -168,11 +185,11 @@ qt6-svg
 # cudnn
 
 ### Themes
-arc-icon-theme
+# arc-icon-theme / plasma-framework5 (AUR -> paru.txt)
 arc-gtk-theme
 gnome-themes-extra
-# Tokyonight GTK Theme:
 gtk-engine-murrine
+# extension-manager / adwaita-dark-darose (GNOME extras, not used with Sway)
 
 # Network
 networkmanager
@@ -181,112 +198,119 @@ networkmanager-dmenu-git
 networkmanager-openconnect
 networkmanager-openvpn
 networkmanager-pptp
+network-manager-sstp
+networkmanager-strongswan
+networkmanager-vpnc
 nm-connection-editor
 nmap
 openconnect
-# openssh
+openssh
 openvpn
+wireguard-tools
+wpa_supplicant
 # wireless_tools
-# wpa_supplicant
 
 # Browser
 lynx
+# google-chrome / opera / zen-browser-bin (AUR -> paru.txt)
+# firefox (mentioned in sway.md but not installed)
 
 # File Manager
 nemo
 nemo-fileroller
-nemo-preview
-nemo-seahorse
+nemo-emblems
 nemo-qml-plugin-configuration
 nemo-qml-plugin-notifications
 net-tools
 ranger
+# nemo-preview / nemo-seahorse / nemo-meld-compare (AUR -> paru.txt)
+# nemo-compare / nemo-ext-git-git / nemo-media-columns / nemo-mediainfo-tab (not installed)
 
 # AI
 ollama
 speech-dispatcher
+# OLLAMA_API_BASE in fish conf.d/00-env.fish points to 127.0.0.1:11434
 
 # Tools
 bleachbit
-brightnessctl
 btop
 codespell
-dysk
-htop
-iotop
 ddgr
-deluge-gtk
-# discord
 dmenu
 dmidecode
 duf
 dust
+dysk
 filezilla
 fzf
+htop
+iotop
 kdenlive
 keepassxc
+libinput
 localsend
 magic-wormhole
 meld
 ncdu
-nwg-dock
 seahorse
 steam
 virtualbox
-virtualbox-host-dkms
-# xdg-utils
+# virtualbox-host-dkms / lm-sensors / lshw (optional; not installed)
+# deluge-gtk (replaced by qbittorrent/transmission)
 
 ### Work
 dart-sass
+dbeaver
 docker
 docker-buildx
 docker-compose
-# gitg
-hub
 github-cli
-# john
+hub
 lazygit
-# mariadb
+mariadb
 nodejs
 npm
-valentina-studio
+postgresql
+sqlite
+terragrunt
+aws-cli
 xh
+# valentina-studio (not installed)
+# gitg / john (optional)
+# kubectl / minikube (fish aliases exist, tools not installed)
 
 # Others
-asciiquarium
-cowfortune
-android-tools
 android-file-transfer
+android-tools
+asciiquarium
 betterlockscreen
+cowfortune
 kdeconnect
 kdiff3
 kruler
 krusader
-lm-sensors
-lshw
 scrcpy
 speedtest-cli
 stacer
-stow
-# syncthing
 telegram-desktop
-# testdisk
-# timeshift
 tldr
 veracrypt
+obsidian
+# syncthing
+# testdisk
+# timeshift
 
 # Game
 wine-mono
 wine-gecko
-winetricks
 wine-staging
-lib32-gnutls
-lib32-libldap
-lib32-libpulse
-lib32-sqlite
-lib32-vulkan-icd-loader
-lib32-nvidia-utils
+winetricks
+gamemode
+gamescope
+mangohud
 mesa
 lib32-mesa
+lib32-nvidia-utils
+lib32-vulkan-radeon
 vulkan-radeon
-
+# lib32-gnutls / lib32-libldap / lib32-libpulse / lib32-sqlite (optional wine deps)
