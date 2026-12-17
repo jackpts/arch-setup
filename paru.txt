@@ -3,134 +3,108 @@
 # chaotic-mirrorlist
 clipman
 cpulimit
+fisher
 jmtpfs
 pacseek
 qxkb-qt5
+quickshell-git
+arch-update
+checkupdates-aur
+neofetch
+# quickshell (official "extra" alternative to quickshell-git)
+
+### Sway / Quickshell helpers (replaces old Hyprland section)
+swaylock-effects
+sway-launcher-desktop
+waypaper-git
+gpu-screen-recorder-git
+wl-color-picker
+librepods-git
+voxtype-bin
+voxtype-tui
+wtype
+mission-center
+resources
+# swayshot (referenced in dotfiles README, not installed here)
+# hyprpicker / hyprpolkitagent / hyprshot / hyprsunset / hyprswitch
+# hyprsysteminfo / hyprwall / nwg-dock-hyprland / rose-pine-hyprcursor (Hyprland -> Sway)
+# swww / walker-bin / waypaper (unused or superseded)
 
 ### GPU
-# libva
-# libva-nvidia-driver-git
-gpu-info
 gpu-viewer
 gpustat-git
+# gpu-info (not installed)
+# libva
+# libva-nvidia-driver-git
 
-# Fonts
+### Fonts
 ttf-cascadia-code-nerd
-ttf-hack-nerd
-ttf-maple-beta
-# ttf-nerd-fonts-symbols
+# ttf-maple-beta (removed from AUR; still installed on this machine)
+# ttf-nerd-fonts-symbols (official -> pacman.txt)
 
-### Hyprland
-arch-update
-brightnessctl
-checkupdates-with-aur
-# cxxmatrix-git
-grim
-hypridle
-hyprpicker
-hyprpolkitagent
-hyprshot
-hyprsunset
-hyprswitch
-hyprsysteminfo
-hyprwall
-mission-center
-nwg-dock-hyprland
-mpvpaper
-python-pywal
-resources
-rose-pine-hyprcursor
-scrot
-swww
-walker-bin
-waypaper
-wlogout
-xclip
+### Themes / SDDM extras
+arc-icon-theme
+plasma-framework5
+# arc-gtk-theme / sddm (official -> pacman.txt)
 
-# Browsers
-# brave-bin
+### Browsers
 google-chrome
-# opera
-# opera-adblock-complete
-# opera-ffmpeg-codecs
-# opera-proxy-git
+opera
 zen-browser-bin
+# opera-adblock-complete / opera-ffmpeg-codecs (removed from AUR; installed locally)
+# brave-bin
+# opera-proxy-git
+# firefox (not installed)
 
-# Video
-gpu-screen-recorder
-wf-recorder
+### Video
+mpvpaper
 yt-x-git
+# gpu-screen-recorder (use gpu-screen-recorder-git above)
 
 ### AI
+lmstudio-bin
 # open-webui
-lmstudio
-# msty-bin
+# aider-install (aider lives in ~/.local/bin, installed via pip)
 
-# Terminals & fetchers
+### Terminals & fetchers
 bunnyfetch
 capyfetch
 catnap-git
+microfetch-bin
 rxfetch
 
-# BT
+### BT
 bluetuith
 
-# File manager
-nemo-compare
-nemo-ext-git-git
-nemo-media-columns
-nemo-mediainfo-tab
+### File manager
 nemo-meld-compare
+nemo-preview
+nemo-seahorse
+# nemo-compare / nemo-ext-git-git / nemo-media-columns / nemo-mediainfo-tab (not installed)
 
 ### Tools
-# reiserfsprogs
-aider-install
 android-apktool
-android-sdk-build-tools-zipalign-provide
-battop
 debtap
 howdoi
-libinput
 openvpn-otp
 openvpn-update-resolv-conf-git
 packet
 shell-color-scripts-git
-# virtualbox-ext-oracle
-# virtualbox-ext-oracle-dev
 youtube-dl
-yt-x-git
 zesarux
-
-# Media
-chafa
-
-### Messengers
-# slack-desktop
-viber
-
-# For Gnome
-adwaita-dark-darose
-extension-manager
-gnome-books
+# aider-install / battop / gnome-books / dxvk-bin (not installed)
+# chafa / libinput / reiserfsprogs (official -> pacman.txt)
 
 ### Work
 chromedriver
 glow
 lazydocker
-# mongodb-bin
-# mongodb-compass
-# mongodb-tools
-# nvm
-# pgadmin4
-# postman-bin
-# robo3t-bin
-# teams-for-linux-bin
-# teamviewer
-# wireshark-git
-# zoomdl
+stripe-cli-bin
 volta
-warp-terminal-bin
+warp-terminal
+# mongodb-bin / mongodb-compass / mongodb-tools / nvm / pgadmin4
+# postman-bin / robo3t-bin / teams-for-linux-bin / teamviewer / wireshark-git
 
 ### Others/Games
-dxvk-bin
 portproton
+viber
