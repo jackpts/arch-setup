@@ -29,13 +29,33 @@ sudo timedatectl set-local-rtc 0
 sudo systemctl start systemd-timesyncd
 sudo systemctl enable systemd-timesyncd
 
-# Install dotfiles packages
-sudo pacman -S stow
+# Install dotfiles packages (main branch = current Sway/quickshell config)
+sudo pacman -S --needed --noconfirm stow
 cd $HOME
-git clone --depth 1 https://github.com/jackpts/dotfiles.git
+if [ ! -d "$HOME/dotfiles/.git" ]; then
+    git clone --depth 1 https://github.com/jackpts/dotfiles.git
+fi
+
+# TIDE renders the prompt asynchronously into a universal variable and relies on
+# fish's inotify watch on ~/.config/fish. fish_variables must stay a regular file
+# (see dotfiles README + conf.d/99-interactive.fish), so keep it out of stow's way.
+fish_vars="$HOME/.config/fish/fish_variables"
+fish_vars_saved=""
+if [ -f "$fish_vars" ] && [ ! -L "$fish_vars" ]; then
+    fish_vars_saved="$fish_vars.setup-bak"
+    mv "$fish_vars" "$fish_vars_saved"
+fi
+
 cd $HOME/dotfiles
 stow . --adopt
 git stash
+
+# Restore fish_variables as a plain file (never stow/symlink it).
+if [ -n "$fish_vars_saved" ] && [ -f "$fish_vars_saved" ]; then
+    mkdir -p "$HOME/.config/fish"
+    [ -e "$fish_vars" ] && rm -f "$fish_vars"
+    mv "$fish_vars_saved" "$fish_vars"
+fi
 
 # Install base packages
 cd $HOME/Downloads/arch-setup/
@@ -45,31 +65,31 @@ sudo ./pkg_install.sh pacman
 # Restore Nemo settings
 dconf load /org/nemo/ < ~/dotfiles/nemo-dconf-settings
 
-# Change default shell to Fish
+# Change default shell to Fish (prompt is TIDE, installed with fisher)
 echo "Setup fish/fisher/tide..."
 if ! command -v fish &>/dev/null; then
     echo "Fish shell is not installed!"
-    # exit 1
 fi
-
-fish_prompt="$HOME/.config/fish/functions/fish_prompt.fish"
-if [ -f "$fish_prompt" ]; then
-    mv "$fish_prompt" "$fish_prompt.bak"
-    echo "File fish_prompt found & renamed to: $fish_prompt.bak"
-fi
-# TODO: It's difficult to install Fisher inside Fish, probably it's need to move to Starship
-# fish -c "curl -sL https://git.io/fisher | source"
-# fisher --version
-# fisher install IlanCosman/tide@v5
 chsh -s /usr/bin/fish
 
-# Starship installation
+# conf.d/_tide_init.fish expects v6+. fisher is in paru.txt.
+if command -v fish &>/dev/null && command -v fisher &>/dev/null; then
+    fish -c 'fisher install IlanCosman/tide@v6'
+fi
+
+# Sway sessions: SDDM reads these from ~/.local/share/wayland-sessions
+# (dotfiles ships both files via stow; copy them explicitly to be safe).
+mkdir -p "$HOME/.local/share/wayland-sessions"
+for session in sway.desktop sway-nvidia.desktop; do
+    src="$HOME/dotfiles/.local/share/wayland-sessions/$session"
+    [ -f "$src" ] && cp -f "$src" "$HOME/.local/share/wayland-sessions/$session"
+done
+
+# Starship stays for bash/zsh only; fish uses TIDE.
 cd $HOME/Downloads/
 curl -sS https://starship.rs/install.sh | sh
-starship init fish | source
-echo 'eval "$(starship init bash)"' >>$HOME/.bashrc
-echo 'eval "$(starship init zsh)"' >>$HOME/.zshrc
-# echo 'starship init fish | source' >> $HOME/.config/fish/config.fish
+grep -qF 'starship init bash' "$HOME/.bashrc" || echo 'eval "$(starship init bash)"' >>"$HOME/.bashrc"
+grep -qF 'starship init zsh' "$HOME/.zshrc" || echo 'eval "$(starship init zsh)"' >>"$HOME/.zshrc"
 
 # PowerLevel10k plugin installation for ZSH
 paru -S --noconfirm zsh-theme-powerlevel10k-git
@@ -92,23 +112,20 @@ sudo cp -f ./assets/themes/sddm/sddm.conf /etc/sddm.conf
 sudo 7z x ./assets/themes/sddm/andromeda.7z -o/usr/share/sddm/themes
 sudo systemctl disable gdm && sudo systemctl enable sddm
 
-# Install Hyprshot UI
-cd $HOME/Downloads/
-git clone --depth 1 https://github.com/s-adi-dev/hyprshot-gui.git
-cd hyprshot-gui
-sudo ./install.sh
-cd ..
-rm -rf $HOME/Downloads/hyprshot-gui
+# Verify the Sway bar (jackbar) is available; quickshell-git is in paru.txt.
+if ! command -v quickshell &>/dev/null; then
+    paru -S --noconfirm quickshell-git
+fi
+command -v sway && sway --version
 
 # Install Dracula Icons - https://github.com/m4thewz/dracula-icons
 git clone --depth 1 https://github.com/m4thewz/dracula-icons ~/.icons/dracula-icons
 
-# Install gnome extensions dump
-if command -v gnome-shell &>/dev/null && command -v dconf &>/dev/null; then
-    dconf load /org/gnome/shell/extensions/ <./assets/ext-dump.txt
-else
-    echo "GNOME OR dconf isn't installed!"
-fi
+# GNOME extensions are no longer used with Sway (see dotfiles README).
+# Kept for reference only:
+# if command -v gnome-shell &>/dev/null && command -v dconf &>/dev/null; then
+#     dconf load /org/gnome/shell/extensions/ <./assets/ext-dump.txt
+# fi
 
 # Install Arc Darkest theme
 7z x ./assets/themes/arc-darkest.7z -o/home/$USER/.themes
@@ -159,7 +176,7 @@ xdg-mime default mpv.desktop video/quicktime
 
 ### Enable services
 # sudo systemctl enable --now bluetooth.service
-# systemctl --user enable --now hypridle.service
+# swayidle is launched from ~/.config/sway/config - no systemd service needed.
 
 ### Extend FailLock from default 3 tries to 5
 file="/etc/security/faillock.conf"
@@ -203,7 +220,7 @@ BT_CONFIG_FILE="/etc/bluetooth/main.conf"
 BT_SEARCH_STRING="#Experimental = false"
 BT_REPLACE_STRING="Experimental = true"
 if [ -f "$BT_CONFIG_FILE" ] && [ -w "$BT_CONFIG_FILE" ]; then
-    if grep -qF "$BT_SEARCH_STRING" "$CONFIG_FILE"; then
+    if grep -qF "$BT_SEARCH_STRING" "$BT_CONFIG_FILE"; then
         sudo sed -i "s|^$BT_SEARCH_STRING|$BT_REPLACE_STRING|g" "$BT_CONFIG_FILE"
         echo "File updated: $BT_CONFIG_FILE"
     fi
@@ -214,6 +231,12 @@ sudo systemctl restart bluetooth
 sudo ufw allow 9300
 sudo ufw allow 9300/udp
 
-
-
-
+### Verify & next steps
+echo "-------------------------------------------"
+command -v sway && sway --version
+command -v quickshell && quickshell --version
+command -v fish && fish -c 'echo fish-ok'
+echo "Keep ~/.config/fish/fish_variables a regular file (TIDE async prompt)."
+echo "Fill gitignored ~/.config/fish/conf.d/private.fish secrets manually."
+echo "Reboot and select the 'Sway' (or 'Sway (NVIDIA)') session in SDDM."
+echo "-------------------------------------------"
